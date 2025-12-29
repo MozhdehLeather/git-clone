@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priceless Capture | Premium Photography</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --black: #000000;
+            --dark: #111111;
+            --gray: #1a1a1a;
+            --light-gray: #2a2a2a;
+            --white: #ffffff;
+            --off-white: #f5f5f5;
+            --accent: #888888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            font-weight: 400;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 500;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+        }
+
+        h3 {
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: clamp(1rem, 1.5vw, 1.125rem);
+            color: var(--accent);
+            line-height: 1.7;
+            max-width: 600px;
+        }
+
+        .section-title {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 3rem;
+            display: block;
+        }
+
+        /* Layout */
+        section {
+            padding: 8rem 5%;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Hero - Fixed Visibility */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            padding: 0 5%;
+        }
+
+        .tagline {
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+            color: var(--accent);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        /* Buttons - Fixed Visibility */
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 0;
+            border: 2px solid var(--white);
+            color: var(--white);
+            background: transparent;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.05em;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+
+        .btn:hover {
+            color: var(--black);
+        }
+
+        .btn:hover::before {
+            left: 0;
+        }
+
+        /* Hero button specific styling */
+        .hero .btn {
+            opacity: 1;
+            visibility: visible;
+            border-width: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero .btn:hover {
+            background: var(--white);
+        }
+
+        .btn-whatsapp {
+            border-color: #25D366;
+            color: #25D366;
+            margin-top: 2rem;
+        }
+
+        .btn-whatsapp::before {
+            background: #25D366;
+        }
+
+        .btn-whatsapp:hover {
+            color: var(--black);
+        }
+
+        /* Service Areas */
+        .service-areas {
+            background: var(--dark);
+        }
+
+        .areas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .area {
+            font-size: 1rem;
+            color: var(--accent);
+            padding: 0.75rem 1.5rem;
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s ease;
+        }
+
+        .area:hover {
+            color: var(--white);
+            border-color: var(--white);
+        }
+
+        .area.main-city {
+            color: var(--white);
+            border-color: var(--white);
+            font-weight: 500;
+        }
+
+        .area.surrounding {
+            color: var(--accent);
+            border-color: var(--light-gray);
+        }
+
+        /* Pricing */
+        .pricing {
+            background: var(--black);
+        }
+
+        .pricing-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .pricing-card {
+            flex: 1;
+            min-width: 300px;
+            padding: 3rem;
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--white);
+        }
+
+        .price {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin: 1rem 0;
+            color: var(--white);
+        }
+
+        .price small {
+            font-size: 1rem;
+            color: var(--accent);
+        }
+
+        /* Camera Gear */
+        .gear-section {
+            background: var(--dark);
+        }
+
+        .gear-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 6rem;
+            margin-top: 3rem;
+        }
+
+        .gear-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .gear-image {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: contain;
+            background: var(--black);
+            padding: 2rem;
+        }
+
+        .specs {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .spec-item {
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .spec-item:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            font-size: 0.875rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .spec-value {
+            font-size: 1.25rem;
+            font-weight: 500;
+        }
+
+        /* Benefits */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .benefit {
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .benefit:last-child {
+            border-bottom: none;
+        }
+
+        .benefit h3 {
+            margin-bottom: 0.75rem;
+        }
+
+        /* Contact */
+        .contact {
+            text-align: center;
+            background: var(--black);
+        }
+
+        .phone {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 400;
+            margin: 3rem 0;
+            letter-spacing: 0.02em;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--white) 0%, transparent 100%);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section {
+                padding: 6rem 5%;
+            }
+
+            .gear-card {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .gear-cards {
+                gap: 4rem;
+            }
+
+            .pricing-cards {
+                flex-direction: column;
+            }
+
+            .pricing-card {
+                min-width: 100%;
+            }
+
+            .hero .btn {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+            
+            .areas {
+                gap: 0.75rem;
+            }
+            
+            .area {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            section {
+                padding: 4rem 5%;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .areas {
+                gap: 0.5rem;
+            }
+
+            .area {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+
+            .hero .btn {
+                padding: 0.875rem 1.75rem;
+            }
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .parallax {
+            will-change: transform;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 id="brand-name">Priceless Capture</h1>
+            <p class="tagline" id="tagline">Moments, perfectly captured.</p>
+            <a href="#contact" class="btn" id="cta-button">Book a Shoot</a>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Service Areas -->
+    <section class="service-areas">
+        <div class="container">
+            <span class="section-title">Service Areas</span>
+            <h2>Texas Metroplex</h2>
+            <div class="areas" id="areas-container">
+                <!-- Areas populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing">
+        <div class="container">
+            <span class="section-title">Pricing</span>
+            <h2>Simple & Transparent</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card" id="pricing-card-1">
+                    <h3>Standard Session</h3>
+                    <div class="price">$70</div>
+                    <p>5 high-resolution edited images</p>
+                </div>
+                <div class="pricing-card" id="pricing-card-2">
+                    <h3>Additional Images</h3>
+                    <div class="price">$20<small>/each</small></div>
+                    <p>Add more to any session</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Camera Gear -->
+    <section class="gear-section">
+        <div class="container">
+            <span class="section-title">Professional Gear</span>
+            <h2>Precision Equipment</h2>
+            
+            <div class="gear-cards">
+                <div class="gear-card" id="sony-card">
+                    <img src="https://sony.scene7.com/is/image/sonyglobalsolutions/og?$S7Product$&fmt=png-alpha" 
+                         alt="Sony A7 IV Camera" 
+                         class="gear-image parallax" 
+                         id="sony-image">
+                    <div class="specs">
+                        <h3>Sony A7 IV</h3>
+                        <div class="spec-item">
+                            <div class="spec-label">Camera Body</div>
+                            <div class="spec-value">Sony A7 IV</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Portrait Lens</div>
+                            <div class="spec-value">85mm f/1.8</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Wide Lens</div>
+                            <div class="spec-value">17-28mm f/2.8</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gear-card" id="canon-card">
+                    <div class="specs">
+                        <h3>Canon EOS 200D</h3>
+                        <div class="spec-item">
+                            <div class="spec-label">Camera Body</div>
+                            <div class="spec-value">Canon EOS 200D Mark II</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Telephoto Lens</div>
+                            <div class="spec-value">250mm f/5.6</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Standard Lens</div>
+                            <div class="spec-value">55mm f/1.8</div>
+                        </div>
+                    </div>
+                    <img src="https://in.canon/media/image/2019/04/09/50bf148d56a04f31b53bcf0294941d90_EOS+200D+MKII+BK+Back.png" 
+                         alt="Canon EOS 200D Mark II" 
+                         class="gear-image parallax" 
+                         id="canon-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits">
+        <div class="container">
+            <span class="section-title">Why Choose Us</span>
+            <h2>Premium Experience</h2>
+            <div class="benefits-grid" id="benefits-container">
+                <!-- Benefits populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <span class="section-title">Contact</span>
+            <h2>Book Your Session</h2>
+            <p>Ready to capture your moments?</p>
+            <div class="phone">+1 (214) 899-5002</div>
+            <a href="https://wa.me/12148995002" target="_blank" class="btn btn-whatsapp">
+                Message on WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <script>
+        // Initialize GSAP
+        gsap.registerPlugin(ScrollTrigger);
+
+        // DOM Ready
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hero Animation - Button now visible from start
+            gsap.from("#brand-name", {
+                opacity: 0,
+                y: 40,
+                duration: 1.2,
+                ease: "power3.out"
+            });
+
+            gsap.from("#tagline", {
+                opacity: 0,
+                y: 30,
+                duration: 1,
+                delay: 0.3,
+                ease: "power2.out"
+            });
+
+            gsap.from("#cta-button", {
+                opacity: 0,
+                y: 30,
+                duration: 1,
+                delay: 0.6,
+                ease: "power2.out"
+            });
+
+            // Service Areas - Complete List
+            const areas = [
+                "Frisco, Texas",
+                "Plano, Texas",
+                "Richardson, Texas",
+                "Allen, Texas",
+                "McKinney, Texas",
+                // 30km surrounding areas
+                "The Colony, Texas",
+                "Little Elm, Texas",
+                "Prosper, Texas",
+                "Celina, Texas",
+                "Anna, Texas",
+                "Melissa, Texas",
+                "Carrollton, Texas",
+                "Addison, Texas",
+                "Lewisville, Texas",
+                "Flower Mound, Texas",
+                "Coppell, Texas",
+                "Wylie, Texas",
+                "Murphy, Texas",
+                "Sachse, Texas",
+                "Fairview, Texas",
+                "Frisco, Texas + 30km surrounding"
+            ];
+            
+            const areasContainer = document.getElementById('areas-container');
+            
+            areas.forEach((area, index) => {
+                const areaElement = document.createElement('div');
+                areaElement.className = 'area fade-in';
+                
+                // Main cities get different styling
+                if (index < 5) {
+                    areaElement.classList.add('main-city');
+                } else if (index < areas.length - 1) {
+                    areaElement.classList.add('surrounding');
+                } else {
+                    // Last item (coverage area)
+                    areaElement.classList.add('main-city');
+                    areaElement.style.fontSize = '0.9rem';
+                    areaElement.style.fontStyle = 'italic';
+                    areaElement.style.width = '100%';
+                    areaElement.style.gridColumn = '1 / -1';
+                }
+                
+                areaElement.textContent = area;
+                areasContainer.appendChild(areaElement);
+            });
+
+            // Benefits
+            const benefits = [
+                { title: "Natural Moments", desc: "Authentic emotions, not forced poses" },
+                { title: "Professional Gear", desc: "Finest cameras and lenses for exceptional quality" },
+                { title: "High-Resolution Edits", desc: "Professional color grading and retouching" },
+                { title: "Fast Delivery", desc: "Edited photos within 5-7 business days" },
+                { title: "Friendly Experience", desc: "Comfortable, stress-free sessions" }
+            ];
+
+            const benefitsContainer = document.getElementById('benefits-container');
+            
+            benefits.forEach(benefit => {
+                const benefitElement = document.createElement('div');
+                benefitElement.className = 'benefit fade-in';
+                benefitElement.innerHTML = `
+                    <h3>${benefit.title}</h3>
+                    <p>${benefit.desc}</p>
+                `;
+                benefitsContainer.appendChild(benefitElement);
+            });
+
+            // Setup Scroll Animations
+            setupScrollAnimations();
+            setupParallax();
+            
+            // Ensure button is visible
+            const heroButton = document.getElementById('cta-button');
+            heroButton.style.opacity = '1';
+            heroButton.style.visibility = 'visible';
+        });
+
+        function setupScrollAnimations() {
+            // Animate elements on scroll
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            fadeElements.forEach(element => {
+                gsap.fromTo(element,
+                    {
+                        opacity: 0,
+                        y: 30
+                    },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        ease: "power2.out",
+                        scrollTrigger: {
+                            trigger: element,
+                            start: "top 85%",
+                            toggleActions: "play none none reverse"
+                        }
+                    }
+                );
+            });
+
+            // Pricing cards animation
+            gsap.fromTo("#pricing-card-1",
+                {
+                    opacity: 0,
+                    x: -50
+                },
+                {
+                    opacity: 1,
+                    x: 0,
+                    duration: 1,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: "#pricing-card-1",
+                        start: "top 80%"
+                    }
+                }
+            );
+
+            gsap.fromTo("#pricing-card-2",
+                {
+                    opacity: 0,
+                    x: 50
+                },
+                {
+                    opacity: 1,
+                    x: 0,
+                    duration: 1,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: "#pricing-card-2",
+                        start: "top 80%"
+                    }
+                }
+            );
+
+            // Camera cards animation
+            gsap.fromTo("#sony-card",
+                {
+                    opacity: 0,
+                    y: 50
+                },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1.2,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: "#sony-card",
+                        start: "top 85%"
+                    }
+                }
+            );
+
+            gsap.fromTo("#canon-card",
+                {
+                    opacity: 0,
+                    y: 50
+                },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1.2,
+                    delay: 0.2,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: "#canon-card",
+                        start: "top 85%"
+                    }
+                }
+            );
+        }
+
+        function setupParallax() {
+            // Parallax effect for camera images
+            gsap.to("#sony-image", {
+                y: -100,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: "#sony-card",
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: 1
+                }
+            });
+
+            gsap.to("#canon-image", {
+                y: -100,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: "#canon-card",
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: 1
+                }
+            });
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Simple hover effects
+        document.querySelectorAll('.btn, .area, .pricing-card, .benefit').forEach(element => {
+            element.addEventListener('mouseenter', () => {
+                element.style.transition = 'all 0.3s ease';
+            });
+        });
+    </script>
+</body>
+</html>
